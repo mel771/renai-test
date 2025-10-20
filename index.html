@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>恋愛シム - 好感度演出デモ</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>恋愛シム — 好感度演出デモ（PC向け）</h1>
+    </header>
+
+    <main class="scene" id="scene">
+      <section class="stage" id="stage" aria-hidden="false">
+        <img src="https://via.placeholder.com/360x640/ffdede/000?text=Heroine" alt="ヒロイン立ち絵" class="sprite" id="sprite">
+        <!-- パーティクルを挿入する領域 -->
+        <div class="particles" id="particles" aria-hidden="true"></div>
+      </section>
+
+      <section class="hud">
+        <div class="affection-row">
+          <div class="affection-label">好感度</div>
+          <div class="meter" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" id="meter">
+            <div class="meter-fill" id="meterFill" style="width:50%"></div>
+            <div class="meter-text" id="meterText">50%</div>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button class="btn" data-aff="+3" id="talkBtn">話しかける (+3)</button>
+          <button class="btn" data-aff="+8" id="giftBtn">プレゼント (+8)</button>
+          <button class="btn" data-aff="+15" id="dateBtn">デートに誘う (+15)</button>
+          <button class="btn neutral" id="resetBtn">リセット</button>
+        </div>
+
+        <div class="note">
+          キーボード: 1=話しかける, 2=プレゼント, 3=デート
+        </div>
+
+        <!-- スクリーンリーダーのための動的更新領域 -->
+        <div aria-live="polite" aria-atomic="true" id="srLive" class="sr-only"></div>
+      </section>
+    </main>
+
+    <footer>
+      <small>prefers-reduced-motion を尊重します。デモ用アセットはプレースホルダです。</small>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
